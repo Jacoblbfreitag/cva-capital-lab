@@ -95,7 +95,7 @@ export const defenceQuestions: DefenceQuestion[] = [
     level: 'core',
     q: 'Why does BA-CVA not move at all when you change σ, a or the curve?',
     a: 'Because the thesis assumes an institution that uses SA-CCR for the exposure value, and SA-CCR has no exposure model inside. Art. 384(2) takes EAD from the methods of Title II, Chapter 6, which include the internal model method, so this is “as assumed here”, not a rule. An IMM bank’s BA-CVA would move with its model.',
-    where: 'Ch. 5 §5.4; Box 8.1 (Art. 384(2))',
+    where: 'Ch. 5 §5.4; Art. 384(2) (Title II, Ch. 6, Sections 3–6)',
   },
   {
     topic: 'sa-ccr',
@@ -384,7 +384,7 @@ export const choices: Choice[] = [
   { kind: 'reading', choice: 'Pension fund E is in scope (new trade after the EMIR transition)', why: 'Art. 382(4)(c) applies only during the EMIR Art. 89(1) transition, which ended in 2021, extended to 18 June 2023; the swap is a new trade in 2026.', moves: 'The exempt share (25.45 % → about 66 % if exempt), beyond the tested ladder; every EU result.', where: 'Ch. 5 §5.1' },
   { kind: 'reading', choice: 'Sovereign N in SA-CVA bucket 1 (Member State), Third-country sovereign P in bucket 13', why: 'Art. 383p(1) Table 1 buckets by type of counterparty.', moves: 'SA-CVA credit spread delta only.', where: 'Appendix C.5' },
   { kind: 'reading', choice: 'Interest rate vega to the Hull–White σ (Art. 383b(2), 383j)', why: 'σ is the only volatility the exposure model uses to simulate risk factors; the model is not calibrated to swaptions.', moves: 'A third of unhedged SA-CVA and the SA-CVA floor; the unhedged ranking.', where: 'Ch. 5 §5.6' },
-  { kind: 'assumption', choice: 'The institution uses SA-CCR for EAD', why: 'Art. 384(2) admits the methods of Title II Ch. 6; SA-CCR is the standardised choice. It makes BA-CVA independent of the exposure model.', moves: 'Why BA-CVA is flat in every robustness row; an IMM bank would differ.', where: 'Ch. 5 §5.4; Box 8.1' },
+  { kind: 'assumption', choice: 'The institution uses SA-CCR for EAD', why: 'Art. 384(2) admits the methods of Title II Ch. 6; SA-CCR is the standardised choice. It makes BA-CVA independent of the exposure model.', moves: 'Why BA-CVA is flat in every robustness row; an IMM bank would differ.', where: 'Ch. 5 §5.4; Art. 384(2)' },
   { kind: 'assumption', choice: 'One-factor Hull–White, a = 0.03, σ = 80 bp', why: 'Simple, exact discretisation, θ(t) fits the curve exactly. No swaption data, so both are assumptions; σ anchored historically (46–81 bp).', moves: 'SA-CVA only; the unhedged ranking turns at σ ≈ 66 bp.', where: 'Ch. 5 §5.3; Appendix F.2' },
   { kind: 'assumption', choice: 'Every CDS is cleared through a qualifying CCP', why: 'Keeps the hedges out of the CVA charge (Art. 382(3)) and out of SA-CCR; the CCP trade-exposure charge is not computed.', moves: 'Hedged capital (understated cost); BA-CVA more than SA-CVA.', where: 'Ch. 8 §8.2' },
   { kind: 'assumption', choice: 'Single-name CDS referencing each counterparty directly (r_hc = 1)', why: 'Isolates the recognition mechanism; HMA and IH vanish so the closed form holds.', moves: 'The P1 corner and hedged BA-CVA; index or proxy hedges would raise it.', where: 'Ch. 5 §5.7; Ch. 8 §8.2, third limitation' },

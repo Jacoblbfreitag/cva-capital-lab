@@ -24,7 +24,7 @@ export function Home() {
           {headline.betaFloor} EUR m, while SA-CVA cannot go below its interest rate and vega charges, about {headline.matchedSAfloor} EUR m.
           The EU exemptions lower both charges and <strong>narrow SA-CVA's disadvantage</strong>, from {headline.baselGapFullMatched} to{' '}
           {headline.euRatGapFullMatched} EUR m at a full matched hedge, without reversing it. On the names they cover they create a hedging cliff:
-          a CDS on an <em>excluded</em> counterparty saves nothing and, on the thesis's reading, adds a market-risk charge, unless the bank opts the name back in.
+          a CDS on an <em>exempt</em> counterparty saves nothing and, on the thesis's reading, adds a market-risk charge, unless the bank opts the name back in.
           The opt-in pays under BA-CVA and costs capital under SA-CVA.
         </p>
       </section>
@@ -50,8 +50,8 @@ export function Home() {
           </li>
           <li>
             <strong>Preparing for the defence?</strong> Every module ends with a <em>Defence corner</em> of examiner questions.{' '}
-            <Link to="/defence">Module 9</Link> collects all of them, every modelling choice with its reason, the numbers to know, and what changed in the
-            draft of 20 Nov 2026.
+            <Link to="/defence">Module 9</Link> collects all of them, every modelling choice with its reason, the numbers to know, and what changed between the
+            drafts of 20 Nov and 15 Dec 2026.
           </li>
           <li>
             <strong>Forgot a term?</strong> Look it up in the <Link to="/glossary">glossary</Link>.
@@ -77,7 +77,7 @@ export function Home() {
         <div className="roadmap">
           <div><strong>Ingredients</strong><span>CVA · expected exposure · Hull–White · SA-CCR</span></div>
           <div><strong>Two capital approaches</strong><span>BA-CVA (Art. 384) · SA-CVA (Art. 383)</span></div>
-          <div><strong>The EU twist</strong><span>Art. 382(4) exemptions · rational cell · opt-in · Title IV reading</span></div>
+          <div><strong>The EU twist</strong><span>Art. 382(4) exemptions · selective, blanket and opted-in cases · market-risk reading</span></div>
           <div><strong>Incentives &amp; results</strong><span>Hedge ladder · tenor · mixing approaches · robustness · limitations</span></div>
           <div><strong>Evidence &amp; defence</strong><span>Pillar 3 of 12 banks · every choice · examiner questions</span></div>
         </div>

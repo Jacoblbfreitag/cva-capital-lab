@@ -43,7 +43,7 @@ export default function Pillar3() {
           </p>
         </InPlainWords>
         <Note title="Conventions">
-          Amounts are the <Term name="RWEA">risk-weighted exposure amount</Term> for CVA risk, 12.5 times the own funds requirement. DKK, SEK and NOK are
+          Amounts are the <Term name="RWEA">risk-weighted exposure amount</Term> for CVA risk, 12.5 times the own funds requirement (Art. 92(4)(e) with 92(6)(b)). DKK, SEK and NOK are
           converted at the ECB reference rates for 31 Dec 2025 (1 EUR = {fxRates.DKK} DKK = {fxRates.SEK} SEK = {fxRates.NOK} NOK). The 2024 comparatives are
           not used, because they predate CRR3. Every row was checked against the bank's own document on 20 Nov 2026.
         </Note>
@@ -106,14 +106,14 @@ export default function Pillar3() {
           </table>
         </div>
         <Note title="The Art. 382(4b) amount is not missing by accident">
-          No bank discloses what its excluded transactions would require. That is expected, not a disclosure failure: Art. 382(4b) requires the result to
+          No bank discloses what its exempt transactions would require. That is expected, not a disclosure failure: Art. 382(4b) requires the result to
           be <em>reported to the competent authority</em> and says nothing about public disclosure. Only Deutsche Bank comes close to a measured CRR3 effect:
           it attributes a 69 EUR m rise in its CVA own funds requirement to “the introduction of the new Basic Approach under CRR3”, within a year in which the
           requirement fell by 67 to 207 EUR m. That is the bank's own attribution, not the exemption effect the model measures.
         </Note>
       </Section>
 
-      <Section title="5. Three ways to print EU CVA2 (Appendix F)">
+      <Section title="5. Three ways to print EU CVA2 (Appendix I)">
         <p>
           Full BA-CVA banks fill template EU CVA2 with a row without hedges, U, a row with hedges, H, and a total. How the
           {' '}<Term name="Discount scalar">discount scalar</Term> DS = 0.65 enters the printed rows is not uniform. The thesis reconciles each bank against three readings:
@@ -165,13 +165,13 @@ export default function Pillar3() {
           {
             q: 'ING writes that “separate books exist for non-eligible hedges, such hedges are capitalized under the market risk framework”. What does that show?',
             options: [
-              'That Title IV applies to hedges of excluded counterparties',
-              'Art. 386(5) in practice for unrecognised hedges, but not tied to excluded counterparties',
+              'That Title IV applies to hedges of exempt counterparties',
+              'Art. 386(5) in practice for unrecognised hedges, but not tied to exempt counterparties',
               'That ING opts in under Art. 382(4a)',
               'That ING uses BA-CVA only',
             ],
             answer: 1,
-            why: 'The statement is about eligible versus non-eligible hedges. ING ties it to no excluded counterparty, so it does not settle the thesis’s Title IV reading.',
+            why: 'The statement is about eligible versus non-eligible hedges. ING ties it to no exempt counterparty, so it does not settle the thesis’s market-risk reading.',
           },
           {
             q: 'Swedbank prints U = 336, H = 296 and a total of 228 SEK m. Which reading fits?',

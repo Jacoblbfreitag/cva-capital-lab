@@ -33,9 +33,17 @@ export default function Thesis() {
           </p>
         </InPlainWords>
         <blockquote className="rq">
-          How do the EU's exemptions from the CVA capital requirement in CRR3 affect banks' choice between SA-CVA and BA-CVA,
-          and what are the consequences for banks' incentives to hedge CVA risk?
+          How do the CRR3 exemptions from the CVA capital requirement, and the option to opt hedged counterparties back in, change which of the
+          two approaches, SA-CVA or BA-CVA, requires less capital for an EU bank with an interest rate swap book, and how much capital the bank
+          saves by hedging counterparty credit spread risk with single-name CDS?
         </blockquote>
+        <ol className="muted">
+          <li>Without hedges, which approach requires less capital, and how do the exemptions change the gap?</li>
+          <li>How much capital does a CDS hedge save under each approach, and where does the saving stop? (P1, P2)</li>
+          <li>What do the exemptions and the opt-in do to the incentive to hedge an exempt counterparty? (P3)</li>
+          <li>Does combining the two approaches pay, and which approaches do EU and Nordic banks report using? (P4, Pillar 3)</li>
+        </ol>
+        <p className="muted">Box 1.1 of the thesis, the author's wording of 9 Dec 2026, still to be confirmed with the supervisor.</p>
       </Section>
 
       <Section title="2. The two approaches">
@@ -115,26 +123,26 @@ export default function Thesis() {
           <div className="mini">
             <h3>Choice of approach</h3>
             <p>
-              The exclusions leave the ranking unchanged except at the highest excluded shares: BA-CVA stays cheaper, hedged and unhedged at the assumed σ.
-              They do <strong>narrow</strong> SA-CVA's disadvantage, by {headline.euRatGapCutPctMatched.toFixed(0)} % at a full matched hedge, because the excluded names
-              take their vega out of SA-CVA, while BA-CVA, at its floor, loses only a quarter of their stand-alone charge.
+              The exemptions <strong>narrow</strong> SA-CVA's disadvantage but do not reverse it, except at the top exempt share in the blanket case: BA-CVA stays
+              cheaper, hedged and unhedged at the assumed σ. In the selective case they cut the disadvantage by {headline.euRatGapCutPctMatched.toFixed(0)} % at a full
+              matched hedge, because exempt counterparties take their vega out of SA-CVA, while BA-CVA, at its floor, loses only a quarter of their charge.
             </p>
           </div>
           <div className="mini">
             <h3>Incentive to hedge</h3>
             <p>
-              On the names they cover, the exclusions create a <strong>hedging cliff</strong>: a CDS earns no relief and, on the thesis's reading, attracts a Title IV
-              charge. The opt-in removes the cliff only in favour of BA-CVA. Under SA-CVA the incentive is weak anyway, because a CDS cannot reach the rate delta and vega.
+              On the counterparties they cover, the exemptions create a <strong>hedging cliff</strong>: a CDS earns no relief and, on the thesis's reading, carries a
+              market-risk charge. Hedging an exempt counterparty pays only with the opt-in, and the opt-in pays only under BA-CVA. Under SA-CVA the incentive is weak anyway, because a CDS cannot reach the rate delta and vega.
             </p>
           </div>
         </div>
         <p className="muted">
-          This is Chapter 8, §8.1, of the draft of 20 Nov 2026. <Link to="/exemptions">Module 5</Link> derives the narrowing, and{' '}
-          <Link to="/defence">Module 9</Link> lists what changed in that draft and every choice behind the answer.
+          This follows Chapter 9 and Box 6.1 of the draft of 15 Dec 2026. <Link to="/exemptions">Module 5</Link> derives the narrowing, and{' '}
+          <Link to="/defence">Module 9</Link> lists what changed since the 20 Nov draft and every choice behind the answer.
         </p>
       </Section>
 
-      <Section title="7. Four predictions, four verdicts">
+      <Section title="7. Four predictions, four verdicts (Table 6.3)">
         <div className="table-wrap">
           <table className="data verdicts">
             <thead>
@@ -143,7 +151,7 @@ export default function Thesis() {
             <tbody>
               <tr><td>P1 · corner hedging under BA-CVA</td><td>Capital is linear in the recognition ratio down to the floor at r = 1, and symmetric beyond it.</td><td className="ok">Mechanism verified numerically: it follows from the formula. The tenor acts only through r.</td></tr>
               <tr><td>P2 · a floor under SA-CVA</td><td>A CDS cannot remove the interest rate delta and vega charges.</td><td className="ok">Mechanism verified numerically. For this book the floor ({headline.matchedSAfloor}) lies above the BA-CVA floor ({headline.betaFloor}).</td></tr>
-              <tr><td>P3 · excluded counterparties</td><td>Hedging them without the opt-in only adds capital; the opt-in favours BA-CVA.</td><td className="ok">Confirmed in the economic-hedge case (all names hedged): the opt-in lowers BA-CVA and raises SA-CVA.</td></tr>
+              <tr><td>P3 · exempt counterparties</td><td>Hedging them without the opt-in only adds capital; the opt-in favours BA-CVA.</td><td className="ok">Confirmed in the blanket case (every counterparty hedged): the opt-in lowers BA-CVA and raises SA-CVA.</td></tr>
               <tr><td>P4 · combining approaches</td><td>A mix beats both pure approaches only if counterparties differ enough.</td><td className="no">Condition not met. The best split is all BA-CVA in every cell.</td></tr>
             </tbody>
           </table>
@@ -155,7 +163,7 @@ export default function Thesis() {
           'CRR3 offers two CVA approaches. The EU exempts several counterparty types that Basel would charge.',
           'BA-CVA rewards a CDS hedge linearly, down to a floor of 25 % of the unhedged charge.',
           'SA-CVA rewards a CDS only on its credit spread part. Interest rate delta and vega stay, and here they exceed the BA-CVA floor.',
-          'The exclusions narrow SA-CVA’s disadvantage (2.45 → 1.35 EUR m at a full matched hedge) without reversing it.',
+          'The exemptions narrow SA-CVA’s disadvantage (2.45 → 1.35 EUR m at a full matched hedge, selective case) without reversing it.',
           'On the thesis’s reading, a hedge on an exempt counterparty is pure cost unless the bank opts in; the opt-in pays only under BA-CVA.',
           'The results rest on an uncalibrated volatility, on CDS as the only hedge and on zero hedging cost. The first two weigh against SA-CVA.',
         ]}

@@ -7,8 +7,8 @@ import { cell, equalNotionalGaps, headline, results, type Approach, type Scope }
 type Regime = 'basel' | 'eu' | 'eu-opt';
 const regimeOpts: { value: Regime; label: string }[] = [
   { value: 'basel', label: 'Basel scope' },
-  { value: 'eu', label: 'EU, all names hedged, no opt-in' },
-  { value: 'eu-opt', label: 'EU, all names hedged, opt-in' },
+  { value: 'eu', label: 'EU scope, blanket' },
+  { value: 'eu-opt', label: 'EU scope, opted in' },
 ];
 const split = (r: Regime): [Scope, boolean] => (r === 'basel' ? ['basel', false] : ['eu', r === 'eu-opt']);
 const name = (a: Approach) => (a === 'ba_cva' ? 'BA-CVA' : 'SA-CVA');
@@ -51,8 +51,8 @@ export default function Hedging() {
         <InPlainWords>
           The thesis buys a CDS on every counterparty and raises the size step by step, from no hedge to a full one. "Hedge ratio 1" means
           the CDS fully offsets what each approach measures: SNH = SCVA under BA-CVA, or the vertex credit spread delta under SA-CVA. Total
-          capital is the CVA charge plus any market-risk charge on hedges that are not recognised. In the EU regimes of this module every name is hedged,
-          the excluded ones too: the thesis calls this the economic-hedge case.
+          capital is the CVA charge plus any market-risk charge on hedges that are not recognised. In the EU regimes of this module every counterparty is
+          hedged, the exempt ones too: the thesis calls this the blanket case (without the opt-in) and the opted-in case (with it).
         </InPlainWords>
         <Note title="Equal hedge ratio is not equal notional">
           At h = 1 BA-CVA buys {headline.hedgeNotionalBA} EUR m of CDS and SA-CVA {headline.hedgeNotionalSA}, and the capital numbers assume the CDS cost nothing (ψ = 0).
@@ -74,7 +74,7 @@ export default function Hedging() {
           items={[
             'Basel scope, 5-year CDS: BA-CVA falls in a straight line to 2.12. SA-CVA barely moves, from 10.54 to 8.92.',
             'Switch to matched tenors. BA-CVA is identical: the sizing holds r fixed, and BA-CVA has no tenor of its own. SA-CVA halves.',
-            'EU, all names hedged, no opt-in (the economic-hedge case): BA-CVA bottoms out at 4.14. On the thesis’s reading the CDS on exempt names save nothing and carry 2.35 of Title IV charge. The rational bank leaves those names unhedged and gets 1.78 (Module 5).',
+            'EU scope, blanket (every counterparty hedged, no opt-in): BA-CVA bottoms out at 4.14. On the thesis’s reading the CDS on exempt counterparties save nothing and carry 2.35 of market-risk charge. The selective bank leaves those counterparties unhedged and gets 1.78 (Module 5).',
             'EU with opt-in: BA-CVA is back at the Basel floor, while SA-CVA is higher than without the opt-in.',
           ]}
         />
@@ -176,7 +176,7 @@ export default function Hedging() {
       </Section>
 
       <Section title="5. Market-risk charge per euro of relief">
-        <p>When hedges on exempt names are not recognised, the Title IV charge is the price of hedging them. At equal notional it is the same under both approaches, so compare per euro of CVA relief (experiment B2, economic-hedge case: EU, all names hedged, no opt-in):</p>
+        <p>When hedges on exempt names are not recognised, the market-risk charge is the price of hedging them. At equal notional it is the same under both approaches, so compare per euro of CVA relief (experiment B2, blanket case: EU scope, every counterparty hedged, no opt-in):</p>
         <div className="table-wrap">
           <table className="data">
             <thead><tr><th></th><th>5-year CDS</th><th>Matched tenor</th></tr></thead>
@@ -197,7 +197,7 @@ export default function Hedging() {
       <Section title="6. One counterparty's decision path">
         <div className="tree">
           <div className="tree-node">Counterparty c</div>
-          <div className="tree-q">Excluded under Art. 382(4)?</div>
+          <div className="tree-q">Exempt under Art. 382(4)?</div>
           <div className="tree-branches">
             <div className="tree-col">
               <div className="tree-lbl">yes</div>
@@ -208,7 +208,7 @@ export default function Hedging() {
                   <div className="tree-lbl">yes</div>
                   <div className="tree-q">Opt in (Art. 382(4a))?</div>
                   <div className="tree-branches">
-                    <div className="tree-col"><div className="tree-lbl">no</div><div className="tree-out bad">No CVA relief; CDS under Title IV (a reading of Art. 386(4)–(5))</div></div>
+                    <div className="tree-col"><div className="tree-lbl">no</div><div className="tree-out bad">No CVA relief; the CDS carries a market-risk charge (a reading of Art. 386(4)–(5))</div></div>
                     <div className="tree-col"><div className="tree-lbl">yes</div><div className="tree-out">Into the CVA charge →</div></div>
                   </div>
                 </div>
@@ -231,7 +231,7 @@ export default function Hedging() {
           'BA-CVA rewards a CDS strongly and linearly, from 8.47 to 2.12 EUR m in Basel scope.',
           'SA-CVA rewards it weakly with 5-year CDS (10.54 → 8.92) and better with matched tenors (→ 4.57), but never below its floor.',
           'At equal notional BA-CVA is V-shaped: over-hedging is penalised at the same rate as under-hedging.',
-          'Without the opt-in, hedging an exempt name only costs capital: the hedging cliff. The rational bank leaves those names unhedged.',
+          'Without the opt-in, hedging an exempt counterparty only costs capital: the hedging cliff. The selective bank leaves those counterparties unhedged.',
           'Equal h is not equal notional (129 vs 23 EUR m). At a common notional BA-CVA is still cheaper in every E2b cell, by as little as 0.09.',
         ]}
       />
@@ -252,7 +252,7 @@ export default function Hedging() {
             q: 'In EU scope without opt-in, why is BA-CVA at full hedge 4.14 instead of the 2.12 floor?',
             options: ['The exemptions raise the floor', 'The CDS on exempt names save nothing and add 2.35 of market-risk charge', 'DS_CVA changes', 'SA-CCR changes'],
             answer: 1,
-            why: 'CVA charge 1.78 + Title IV charge 2.35 ≈ 4.14 EUR m. The 1.78 is the floor on the eight names in the calculation, the rational cell’s figure.',
+            why: 'CVA charge 1.78 + market-risk charge 2.35 ≈ 4.14 EUR m. The 1.78 is the floor on the eight names in the charge, the selective case’s figure.',
           },
         ]}
       />

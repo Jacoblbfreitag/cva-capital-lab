@@ -24,14 +24,15 @@ export default function Defence() {
       <Section title="1. The answer in one minute">
         <InPlainWords>
           <p>
-            <strong>Choice of approach.</strong> The Art. 382(4) exclusions leave the ranking unchanged, except at the highest excluded shares. BA-CVA stays
-            cheaper hedged and unhedged at the assumed σ. But the exclusions remove {headline.euRatGapCutPctMatched.toFixed(0)} % of SA-CVA's disadvantage at a
-            full matched hedge ({headline.baselGapFullMatched} → {headline.euRatGapFullMatched} EUR m), because vega-heavy names leave SA-CVA while BA-CVA, already at
-            its floor, loses only a quarter of their stand-alone charges.
+            <strong>Choice of approach.</strong> The Art. 382(4) exemptions narrow SA-CVA's disadvantage but do not reverse it, except at the top exempt share in
+            the blanket case. BA-CVA stays cheaper hedged and unhedged at the assumed σ. In the selective case the exemptions remove{' '}
+            {headline.euRatGapCutPctMatched.toFixed(0)} % of SA-CVA's disadvantage at a full matched hedge ({headline.baselGapFullMatched} →{' '}
+            {headline.euRatGapFullMatched} EUR m), because exempt counterparties take their vega with them while BA-CVA, already at its floor, loses only a quarter of
+            their diversified charge.
           </p>
           <p style={{ marginBottom: 0 }}>
-            <strong>Incentive to hedge.</strong> The exclusions create a hedging cliff on the names they cover. A CDS on an excluded name earns no relief and, on
-            the thesis's reading, attracts a Title IV charge, so its capital incentive is negative. The opt-in removes the cliff only in favour of BA-CVA
+            <strong>Incentive to hedge.</strong> The exemptions create a hedging cliff on the counterparties they cover. A CDS on an exempt counterparty earns no
+            relief and, on the thesis's reading, carries a market-risk charge, so its capital incentive is negative. The opt-in removes the cliff only in favour of BA-CVA
             ({headline.euBAnoOptInFull} → {headline.euBAoptInFull}), while it raises SA-CVA ({headline.euSAnoOptInFull} → {headline.euSAoptInFull}). Under SA-CVA the incentive
             to hedge is weak in any case, because a CDS cannot reach the interest rate delta and vega charges.
           </p>
@@ -39,21 +40,26 @@ export default function Defence() {
         <Note title="Three qualifiers to say before anyone asks">
           (1) The unhedged ranking turns on the uncalibrated σ (break-even ≈ {headline.sigmaCrossBp.toFixed(0)} bp). (2) The hedged comparison is at zero hedging cost
           and unequal notionals (129 vs 23 EUR m of CDS); at a common notional BA-CVA still wins, by as little as 0.09 EUR m (<Link to="/hedging">Module 6</Link>).
-          (3) “Basel scope” is CRR3 without the exclusions, not MAR50.
+          (3) “Basel scope” is CRR3 without the exemptions, not MAR50.
         </Note>
       </Section>
 
-      <Section title="2. What the 20 Nov 2026 draft changed">
-        <p>If you last studied this app before the latest draft, these are the points that moved. No number moved: the results are still the v0.8 freeze.</p>
+      <Section title="2. What changed between the drafts of 20 Nov and 15 Dec 2026">
+        <p>
+          If you last studied this app before the 15 Dec draft, these are the points that moved. No number moved: the results are still the v0.8 freeze, and every
+          number of the earlier draft is unchanged. What changed is the vocabulary, the structure and the open points.
+        </p>
         <ul className="changelog">
-          <li><strong>The EU baseline is now the rational cell</strong> (only in-scope names hedged). The old EU hedged cells, with every name hedged, are the “economic-hedge case”. A review panel found that those cells hedged excluded names, a strategy Ch. 4 rules out.</li>
-          <li><strong>New headline:</strong> the exclusions narrow the SA − BA gap by 45 % at a full matched hedge (18 % at 5y; unhedged {headline.baselGapUnhedged} → {headline.euGapUnhedged}). The earlier line, that the exemptions “reinforce BA-CVA”, is gone.</li>
-          <li><strong>The opt-in returns both approaches to the Basel level</strong>, not only BA-CVA. The claim that “the opt-in reverses the effect only under BA-CVA” was wrong.</li>
-          <li><strong>Readings are labelled as readings:</strong> Title IV on hedges of excluded names; opt-in per counterparty and for hedged names only; EAD from SA-CCR “as assumed here”.</li>
-          <li><strong>P1 and P2 are “mechanism verified numerically”</strong>, not “confirmed”: they follow from the formulas. P3 is confirmed in the economic-hedge case.</li>
-          <li><strong>The discount scalar is no longer listed as an EU departure</strong>: in Art. 384(3) it sits inside the unhedged term, as in the Basel formula.</li>
-          <li><strong>Regulatory precision:</strong> the simplified approach is tied to Art. 273a(2)/(4); Art. 386(4) frees only hedges entered into with third parties; points (aa) and (b) of Art. 382(4) in full, with Art. 382(4c).</li>
-          <li><strong>New chapters:</strong> Ch. 2 background (with the Basel history), Ch. 7 Pillar 3 evidence (<Link to="/pillar3">Module 8</Link>) and Ch. 8 discussion: seven limitations, policy, the Art. 382(4b) report and an opt-in under BA-CVA for an SA-CVA bank (<Link to="/results">Module 7</Link>).</li>
+          <li><strong>Four named cases, used everywhere:</strong> Basel scope; EU scope, <em>selective</em> (only the counterparties in the charge hedged; was the “rational cell”); EU scope, <em>blanket</em> (every counterparty hedged, no opt-in; was the “economic-hedge case”); and EU scope, <em>opted in</em>. The selective case is the EU reference.</li>
+          <li><strong>Chapters 1 and 9 are written.</strong> The research question now has a main question and four sub-questions (Box 1.1), and the thesis is framed by the predictions P1–P4. The hypotheses H1–H3 are dropped from the text.</li>
+          <li><strong>Every chapter restructured for a reader new to the regulation:</strong> the rules sit in boxes with their articles (Boxes 3.1–3.6, 4.1–4.2, 5.1–5.2, 8.1), the running text carries no article numbers, and one running example goes through Chapters 3–6: Energy H in the charge, Industrial F exempt.</li>
+          <li><strong>MAR50 checked:</strong> the exemptions and the opt-in have no Basel counterpart (MAR50.5); Basel's investment-grade and high-yield split is confirmed; the 0.65 discount scalar and the SA-CVA multiplier of one are the same in both texts, so §3.8 lists two EU departures, not three.</li>
+          <li><strong>The exemptions now have a sourced purpose:</strong> recitals 63 and 64 of Regulation (EU) 2024/1623 (Box 8.1). §8.3 judges the exemptions against it, and the opt-in, which has none, by internal consistency.</li>
+          <li><strong>The Art. 382(4b) report:</strong> Ch. 5 now says it covers the exempt transactions alone and is not computed; Figure 8.1 sets out what it contains and what it leaves open.</li>
+          <li><strong>Experiment D's crossing is located:</strong> at the top exempt share SA-CVA is cheaper unhedged (by {headline.topShareUnhedgedBAminusSA}) and in the blanket case at every hedge ratio (by {headline.topShareBlanketFullBAminusSA} at a full hedge); everywhere else BA-CVA is cheaper.</li>
+          <li><strong>Pillar 3:</strong> the legal basis is cited (Art. 434a and 445a), and the factor 12.5 is Art. 92(4)(e) with 92(6)(b). Box 7.1 describes the templates and Table 7.2 gives the verdicts (<Link to="/pillar3">Module 8</Link>).</li>
+          <li><strong>Ch. 8:</strong> Table 8.1 replaces the limitation map and Box 8.1 collects the rules used (<Link to="/results">Module 7</Link>).</li>
+          <li><strong>Appendices in order of first use:</strong> A symbols, B provisions, C implementation, D proofs, E register of choices (Table E.1, moved out of Ch. 5), F robustness, G combining, H hedge tenor tables, I Pillar 3, J provenance.</li>
         </ul>
       </Section>
 
@@ -128,7 +134,7 @@ export default function Defence() {
       </Section>
 
       <Section title="6. Open points in the draft">
-        <p>These are known to the author and flagged in the draft. An examiner reading a version with them still in could raise them, so have the answer ready.</p>
+        <p>These are known to the author and still open in the 15 Dec draft. An examiner reading a version with them still in could raise them, so have the answer ready.</p>
         <div className="table-wrap">
           <table className="data wrap">
             <thead><tr><th>Open point</th><th>What to say</th><th>Where</th></tr></thead>
@@ -144,7 +150,7 @@ export default function Defence() {
       <Takeaways
         items={[
           'Lead with the two-part answer, and give the three qualifiers before you are asked: σ, unequal notionals at zero hedging cost, and what “Basel scope” means.',
-          'Keep readings and assumptions apart. The Title IV treatment of excluded hedges is a reading, and the 45 % narrowing does not depend on it.',
+          'Keep readings and assumptions apart. The market-risk (Title IV) charge on hedges of exempt counterparties is a reading, and the 45 % narrowing does not depend on it.',
           'Concede what the thesis does not show: no swaption hedges, no calibrated σ, a stylised book with one dominant name, and Pillar 3 data that can only be consistent.',
           'Every number traces to a run folder and a macro. Say so when asked how you know a number is right.',
         ]}

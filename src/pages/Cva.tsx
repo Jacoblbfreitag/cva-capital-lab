@@ -124,12 +124,12 @@ export default function Cva() {
               <tr><td>2011</td><td>Basel III (BCBS)</td><td>A first CVA charge: an advanced method on the bank's bond VaR model and a standardised supervisory formula. Credit spread risk only.</td></tr>
               <tr><td>2015</td><td>Review of the CVA framework (consultation)</td><td>Three motivations: the charge ignored the exposure component and its hedges, it had fallen behind accounting practice, and it was inconsistent with the new market-risk framework. The aim was to reduce the incentive “to leave some of their risks unhedged”.</td></tr>
               <tr><td>2017, 2020</td><td>Finalising Basel III; targeted revision</td><td>The replacement with two approaches, SA-CVA (sensitivity-based, on the bank's own CVA model) and BA-CVA (a supervisory formula). Now chapter MAR50 of the Basel Framework.</td></tr>
-              <tr><td>2024</td><td>CRR3, Regulation (EU) 2024/1623</td><td>The EU transposition, applying from 2025, keeping the Art. 382(4) exclusions, which the thesis treats as EU-specific, and adding the opt-in of Art. 382(4a). No parameter of the thesis comes from MAR50.</td></tr>
+              <tr><td>2024</td><td>CRR3, Regulation (EU) 2024/1623</td><td>The EU transposition, applying from 2025, adding the Art. 382(4) exemptions and the opt-in of Art. 382(4a), which have no Basel counterpart (MAR50.5). No parameter of the thesis comes from MAR50.</td></tr>
             </tbody>
           </table>
         </div>
         <p className="muted">
-          Chapter 2 of the thesis. The 2015 aim matters at the defence: Chapter 8 sets the hedging cliff that the exclusions create against it.
+          Chapter 2 of the thesis. The 2015 aim matters at the defence: Chapter 8 sets the hedging cliff that the exemptions create against it.
         </p>
       </Section>
 

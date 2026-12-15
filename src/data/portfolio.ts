@@ -34,7 +34,7 @@ export interface CounterpartySpec {
   sector: Sector;
   /** Credit quality step 1–6, or null for "not rated". */
   cqs: number | null;
-  /** Excluded from the EU charge under Art. 382(4); the letter is in `exemptBasis`. */
+  /** Exempt from the EU charge under Art. 382(4); the letter is in `exemptBasis`. */
   exemptEu: boolean;
   exemptBasis?: '(a)' | '(b)' | '(d)';
   /** Central government of a Member State: SA-CVA bucket 1 (Art. 383p Table 1). */

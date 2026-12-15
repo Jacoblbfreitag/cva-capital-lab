@@ -116,7 +116,7 @@ export function kTotal(scvas: number[], snhs: number[], hmas: number[], ih = 0):
 }
 
 /**
- * The thesis's closed form (Proposition, Chapter 3): with direct hedges, no index hedge and the same
+ * The thesis's closed form (Proposition 3.1 and Corollary 3.2, Chapter 3; proof in Appendix D): with direct hedges, no index hedge and the same
  * recognition ratio r = SNH_c / SCVA_c for every counterparty,
  *   K_total = K_reduced · (β + (1 − β) · |1 − r|).
  */

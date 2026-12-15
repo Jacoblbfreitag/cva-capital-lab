@@ -62,7 +62,7 @@ export function App() {
               Glossary
             </NavLink>
           </nav>
-          <div className="sidebar-foot">Numbers come from the thesis's frozen run (v0.8), read with the 20 Nov 2026 draft. Stylised portfolio; Module 8 quotes real Pillar 3 reports.</div>
+          <div className="sidebar-foot">Numbers come from the thesis's frozen run (v0.8), read with the 15 Dec 2026 draft. Stylised portfolio; Module 8 quotes real Pillar 3 reports.</div>
         </aside>
         <main className="content">
           <Suspense fallback={<div className="loading">Loading lesson…</div>}>

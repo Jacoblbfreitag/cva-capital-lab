@@ -72,8 +72,8 @@ export const headline = {
   exemptSharePct: 25.45, tenorBestSA: 5.05, tenorBestSAyears: 10, tenorWorstSA: 10.29,
   sigmaCrossBp: 66.4, sigmaHist1yBp: 62.8, sigmaHist2yBp: 81.3, robSigmaLowPct: -51.1, robSigmaHighPct: 51.5,
   mcStdPct: 1.46, cvaAggregate: 3.36,
-  // Added with the 20 Nov 2026 draft (review fixes T1/T2): the rational EU cell, where a capital-minimising bank
-  // without the opt-in hedges only the names in the calculation (experiment F), and the SA − BA gap it implies.
+  // The selective case ("EU scope, selective"; the 20 Nov draft's rational cell), where a capital-minimising bank
+  // without the opt-in hedges only the counterparties in the charge (experiment F), and the SA − BA gap it implies.
   euRatBAfullMatched: 1.78, euRatSAfullMatched: 3.13, baselGapFullMatched: 2.45, euRatGapFullMatched: 1.35, euRatGapCutPctMatched: 45.01,
   euRatBAfull5y: 1.78, euRatSAfull5y: 7.35, baselGapFull5y: 6.8, euRatGapFull5y: 5.57, euRatGapCutPct5y: 18.16,
   baselGapUnhedged: 2.07, euGapUnhedged: 1.48, euRatVegaFullMatched: 2.2, baselVegaFullMatched: 3.38,
@@ -83,14 +83,19 @@ export const headline = {
   sigmaHistLastYear1yBp: 46.08, robBaseSAzero: 8.63, robBaseBAzero: 7.13, robSigmaLowSAzero: 4.22, robSigmaLowSAfull: 2.49,
   mrPerReliefBA5y: 0.44, mrPerReliefSA5y: 0.21, mrPerReliefBAMatched: 0.3, mrPerReliefSAMatched: 0.15,
   bestTotalBAMatched: 3.8, bestTotalSAMatched: 4.16,
+  // Added with the 15 Dec 2026 draft: the running examples Energy H (in the charge) and Industrial F (exempt), and
+  // experiment D at the top exempt share (BA − SA, so positive means SA-CVA is cheaper).
+  energyHSCVA: 1.09, energyHSCVASharePct: 5.32, energyHCVASharePct: 8.78, energyHVega: 0.29, energyHVegaSharePct: 8.64,
+  energyHccs5yKEurBp: 0.73, energyHccs10yKEurBp: 1.06, industrialFSCVASharePct: 2.55, industrialFVegaSharePct: 2.96,
+  topShareUnhedgedBAminusSA: 0.06, topShareBlanketFullBAminusSA: 1.27,
 };
 
 /**
- * The cell the 20 Nov draft makes the EU baseline: EU scope, no opt-in, and only the names in the calculation
- * hedged (the excluded names stay unhedged, so there is no Art. 386(5) charge). Read from experiment F's pure
- * endpoints; `basel` is the same hedge in Basel scope.
+ * The selective case, the thesis's EU reference: EU scope, no opt-in, and only the counterparties in the charge
+ * hedged (exempt counterparties stay unhedged, so there is no Art. 386(5) market-risk charge). Read from experiment
+ * F's pure endpoints; `basel` is the same hedge in Basel scope.
  */
-export function rationalCell(tenor: 'five_year' | 'matched', h: number) {
+export function selectiveCase(tenor: 'five_year' | 'matched', h: number) {
   const f = (scope: Scope) => results.mixed.find((r) => r.scope === scope && !r.opt_in && r.tenor_mode === tenor && r.hedge_ratio === h)!;
   const eu = f('eu');
   const basel = f('basel');

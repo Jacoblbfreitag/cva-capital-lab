@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Chart, line, linspace } from '../components/Chart';
-import { Playground, Slider, Stats, Toggle, num } from '../components/Controls';
+import { Playground, Slider, Stats, Toggle, num, pct } from '../components/Controls';
 import { TexBlock } from '../components/Formula';
 import { CodeRef, DefenceCorner, Example, InPlainWords, LessonFooter, LessonHeader, Note, Quiz, Section, Symbols, Takeaways, Term, TryThis } from '../components/Lesson';
 import { portfolio } from '../data/portfolio';
+import { headline } from '../data/results';
+import { discountFactor, nettingSetInputs, riskWeight, scva } from '../models/baCva';
 import { ead, saCcr, supervisoryDuration, type Swap } from '../models/saCcr';
 
 export default function SaCcr() {
@@ -20,6 +22,14 @@ export default function SaCcr() {
   if (two === 'yes') trades.push({ notional: n2, maturity: m2, receiveFixed: s2 === 'rec' });
   const b = saCcr(trades, { margined: margined === 'yes' });
   const grossEad = trades.reduce((s, t) => s + ead([t], { margined: margined === 'yes' }), 0);
+
+  // The thesis's running example (Ch. 5 §5.4): Energy H, from SA-CCR exposure to its BA-CVA stand-alone charge.
+  const eh = portfolio.find((c) => c.name === 'Energy H')!;
+  const ehSet = saCcr(eh.nettingSets[0].trades);
+  const ehIn = nettingSetInputs(eh)[0];
+  const ehRw = riskWeight(eh.sector, eh.cqs);
+  const ehScva = scva(eh);
+  const ehApart = eh.nettingSets[0].trades.reduce((s, t) => s + ead([t]), 0);
 
   const ms = linspace(0.5, 20, 40);
   const curve = [
@@ -45,7 +55,7 @@ export default function SaCcr() {
             [String.raw`\alpha = 1.4`, 'Art. 274(2): a supervisory multiplier on top of everything.'],
             [String.raw`\mathrm{RC}`, 'Replacement cost, max(current value − collateral, 0). Zero for a new swap.'],
             [String.raw`\mathrm{SF}^{IR} = 0.5\%`, 'Art. 280a(2): supervisory factor for interest rate trades.'],
-            [String.raw`\mathrm{SD} = \frac{e^{-0.05S} - e^{-0.05E}}{0.05}`, 'Art. 279b: supervisory duration, a duration at a 5 % rate. For a 10y swap it is 7.87.'],
+            [String.raw`\mathrm{SD} = \frac{e^{-0.05S} - e^{-0.05E}}{0.05}`, 'Art. 279b: supervisory duration, a duration at a 5 % rate, with S and E floored at ten business days (Art. 279b(1)(a)). For a 10y swap it is 7.87. Days become years at 250 business days a year, a modelling choice (Appendix C.3).'],
             [String.raw`\delta = \pm 1`, 'Art. 279a: +1 for a payer swap (gains when rates rise), −1 for a receiver.'],
             [String.raw`\mathrm{MF}`, 'Art. 279c: maturity factor, 1 for unmargined trades over a year, 1.5·√(MPoR/250) if margined (0.3 for 10 days).'],
             [String.raw`D_1, D_2, D_3`, 'Risk positions summed in maturity buckets ≤1y, 1–5y, >5y. Opposite signs net, fully within a bucket and partly across buckets.'],
@@ -125,7 +135,32 @@ export default function SaCcr() {
         </p>
       </Section>
 
-      <Section title="4. The book's netting sets">
+      <Section title="4. The running example: Energy H, from EAD to SCVA">
+        <p>
+          The thesis follows one counterparty through every step: Energy H, a corporate above the EMIR clearing threshold and so in the charge
+          (Ch. 5 §5.4). SA-CCR gives the exposure value of its netting set; the effective maturity and its risk weight turn that into the stand-alone charge
+          SCVA<sub>c</sub> that BA-CVA aggregates. Its two receiver swaps, €120m to 10 years and €50m to 4 years, sit in buckets 3 and 2 with the same sign,
+          so they do not offset. Only the 1.4 cross-bucket coefficient gives a little diversification: EAD is €{num(ehSet.ead, 3)}m against €{num(ehApart, 3)}m
+          for the two swaps apart.
+        </p>
+        <TexBlock>{String.raw`\mathrm{SCVA}_c = \frac{\mathrm{RW}_c}{\alpha}\sum_{NS} M_{NS}\cdot \mathrm{EAD}_{NS}\cdot \mathrm{DF}_{NS}`}</TexBlock>
+        <Stats
+          items={[
+            { label: 'EAD (SA-CCR)', value: `€${num(ehIn.ead, 3)}m`, hint: '1.4 × PFE, at inception' },
+            { label: 'M_NS', value: `${num(ehIn.maturity, 2)}y`, hint: 'notional-weighted, Art. 162(2)(b)' },
+            { label: 'DF_NS', value: num(discountFactor(ehIn.maturity), 3), hint: '(1 − e^{−0.05M}) / (0.05M)' },
+            { label: 'RW_c', value: pct(ehRw, 1), hint: 'Basic materials, energy; CQS 3' },
+            { label: 'SCVA_c', value: `€${num(ehScva, 2)}m`, hint: `thesis: ${headline.energyHSCVA}, or ${headline.energyHSCVASharePct} % of Σ SCVA_c` },
+          ]}
+        />
+        <Note title="A reading, not a rule: the effective maturity">
+          Art. 384(2) says M<sub>NS</sub> is calculated “in accordance with Article 162” and caps it at the longest remaining maturity. The thesis applies the
+          notional-weighted maturity of Art. 162(2)(b), the only reading under which the cap has content. A flat M = 2.5 years under Art. 162(1) is not
+          ruled out; with swaps of 3–15 years it would lower every M<sub>NS</sub> and every SCVA<sub>c</sub>, and it is not computed (Appendix C.3, Box C.2).
+        </Note>
+      </Section>
+
+      <Section title="5. The book's netting sets">
         <div className="table-wrap">
           <table className="data">
             <thead>
@@ -145,7 +180,7 @@ export default function SaCcr() {
             </tbody>
           </table>
         </div>
-        <Example title="Worked example: Bank A">
+        <Example title="Worked example: netting in Bank A's set">
           Bank A has a €200m 10y receiver (bucket 3) and a €100m 5y payer (bucket 2). Risk positions: −200 × {num(supervisoryDuration(0, 10), 3)} ={' '}
           {num(-200 * supervisoryDuration(0, 10), 1)} and +100 × {num(supervisoryDuration(0, 5), 3)} = {num(100 * supervisoryDuration(0, 5), 1)}. With
           the 1.4 cross-bucket term they partly offset, and EAD is €{num(ead(portfolio[0].nettingSets[0].trades), 3)}m against €
@@ -158,9 +193,10 @@ export default function SaCcr() {
       <Takeaways
         items={[
           'SA-CCR turns notional, maturity and direction into EAD with a fixed formula: no simulation, no volatility.',
+          `For Energy H, the thesis's running example, SA-CCR and Art. 384(2) give SCVA_c = ${headline.energyHSCVA} EUR m, ${headline.energyHSCVASharePct} % of the book's stand-alone charges.`,
           'Opposite trades net within a maturity bucket, and partly across buckets.',
           'Daily margin cuts the maturity factor to 0.3, and the EAD with it.',
-          'For an institution that uses SA-CCR, as the thesis assumes, BA-CVA is immune to the exposure model, unlike SA-CVA. Art. 384(2) also admits the IMM, which would change that.',
+          'For an institution that uses SA-CCR, as the thesis assumes, BA-CVA is immune to the exposure model, unlike SA-CVA. Art. 384(2) takes the exposure value from Title II, Chapter 6, Sections 3 to 6, which include the IMM (Section 6), so an IMM bank’s BA-CVA would move with its model.',
         ]}
       />
       <Quiz

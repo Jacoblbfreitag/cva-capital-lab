@@ -1,6 +1,6 @@
 /**
- * The Pillar 3 evidence of thesis Chapter 7 and Appendix F (cva-capital-crr3, draft of 20 Nov 2026), as at
- * 31 December 2025. Copied from Table 7.1 and Table F.1; the thesis verified every row against the banks'
+ * The Pillar 3 evidence of thesis Chapter 7 and Appendix I (cva-capital-crr3, draft of 15 Dec 2026), as at
+ * 31 December 2025. Copied from Table 7.1 and Table I.1; the thesis verified every row against the banks'
  * documents (thesis/pillar3_sources.md, all VERIFIED 20.11.2026). These are the banks' own figures, not model output.
  */
 export type ApproachDisclosed = 'mixed' | 'full-ba' | 'reduced-ba' | 'unclear';
@@ -46,7 +46,7 @@ export const banks: Pillar3Bank[] = [
 export const evidenceByPrediction: { p: string; seen: string; missing: string; verdict: string }[] = [
   { p: 'P1 · corner hedging under BA-CVA', seen: 'Four banks use reduced BA-CVA; Nykredit and Handelsbanken state they do not hedge. Six full BA-CVA banks report hedge notionals, five mainly index CDS.', missing: 'Recognition ratios, the cost of hedging and the capital saving.', verdict: 'The two non-hedgers sit at P1’s first corner: consistent, not a test.' },
   { p: 'P2 · a floor under SA-CVA', seen: 'SA-CVA only at four banks, never alone; Swedbank lacks permission; Danske applies m_CVA = 1.1; ING shows non-CDS “other derivatives” as CVA hedges.', missing: 'The capital under the approach not chosen, the fixed cost F, what the other derivatives hedge.', verdict: 'Neither confirms nor refutes.' },
-  { p: 'P3 · excluded counterparties', seen: 'No bank cites Art. 382(4) or discloses the Art. 382(4b) amount; four describe a narrower scope. ING capitalises non-eligible hedges under market risk.', missing: 'The excluded counterparties, their hedges and any opt-in.', verdict: 'Title IV capital on an unrecognised hedge is shown at one bank, but not for a hedge of an excluded name.' },
+  { p: 'P3 · exempt counterparties', seen: 'No bank cites Art. 382(4) or discloses the Art. 382(4b) amount; four describe a narrower scope. ING capitalises non-eligible hedges under market risk.', missing: 'The exempt counterparties, their hedges and any opt-in.', verdict: 'Title IV capital on an unrecognised hedge is shown at one bank, but not for a hedge of an exempt counterparty.' },
   { p: 'P4 · combination', seen: 'Danske, Nordea, BNP Paribas and ING mix, splitting by exposure method (IMM vs SA-CCR) or permission coverage.', missing: 'Why they mix; the model splits per counterparty by capital.', verdict: 'Mixing occurs where the model finds no gain; the disclosures cannot say why.' },
 ];
 
@@ -62,7 +62,7 @@ export const cva2Rows: { bank: string; unit: string; u: number; h: number; total
 
 const BETA = 0.25;
 const DS = 0.65;
-/** The three readings of how the discount scalar enters the printed EU CVA2 rows (Appendix F). */
+/** The three readings of how the discount scalar enters the printed EU CVA2 rows (Appendix I, Box I.1). */
 export const readings = {
   A: (u: number, h: number) => DS * (BETA * u + (1 - BETA) * h), // both rows printed before the scalar
   B: (u: number, h: number) => BETA * u + DS * (1 - BETA) * h, // literal Art. 384(2)/(3): scalar already inside U

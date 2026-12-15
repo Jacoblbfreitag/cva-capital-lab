@@ -170,8 +170,8 @@ export default function BaCva() {
           K_hedged has no DS of its own; Art. 384(2) applies DS outside it. With HMA = IH = 0 it equals |1 − r| · K_reduced / DS.
           Multiplying by DS·(1 − β) brings back |1 − r|·(1 − β)·K_reduced, so DS cancels.
         </Note>
-        <Note title="Is DS_CVA an EU departure? (changed in the 20 Nov draft)">
-          No longer, in the thesis. Art. 384(3) puts the scalar inside BACVA<sub>csr-unhedged</sub>, so the full version without hedges equals the reduced
+        <Note title="Is DS_CVA an EU departure?">
+          No. MAR50.14 and MAR50.20 set the same DS = 0.65, and Ch. 3 §3.8 of the thesis says so. Art. 384(3) puts the scalar inside BACVA<sub>csr-unhedged</sub>, so the full version without hedges equals the reduced
           version, the result the Basel formula also gives. The EBA was asked in 2023 whether the scalar applies to the reduced version and rejected the question because
           CRR3 was then being drafted (Q&amp;A 2023_6899), so the reading rests on the text alone. Banks print EU CVA2 three different ways (Module 8).
         </Note>

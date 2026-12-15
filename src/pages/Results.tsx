@@ -14,16 +14,16 @@ const variations: { value: string; label: string; unit: (v: number | string) => 
   { value: 'ds_cva_whatif', label: 'DS_CVA (what-if)', unit: (v) => String(v) },
 ];
 
-// The seven limitations of Ch. 8 §8.2 and the dot matrix of Figure 8.1.
-const conclusions = ['Unhedged ranking', 'P1 corner', 'P2 SA dearer hedged', 'P3 excluded name', 'P4 no gain from mix', 'Hedged capital level'];
+// The seven limitations of Ch. 8 §8.2 and Table 8.1 (its "conclusions at risk" column as a dot matrix; all 16 links).
+const conclusions = ['Unhedged ranking', 'P1 corner', 'P2 SA dearer hedged', 'P3 exempt counterparty', 'P4 no gain from mix', 'Hedged capital level'];
 const limitations: { name: string; hits: number[]; direction: string; evidence: string }[] = [
-  { name: 'Uncalibrated σ', hits: [0, 2, 3], direction: 'Lower σ shrinks vega and favours SA-CVA unhedged (break-even ≈ 66 bp). Hedged ranking survives ±50 % (2.49 vs 2.12 at half σ). Would also make the SA-CVA opt-in less costly.', evidence: 'Run (Appendix B); the opt-in effect is not run.' },
-  { name: 'No vega hedges', hits: [2, 4, 5], direction: 'Swaptions are eligible for SA-CVA only (Art. 386(2)(b) vs 386(3)). A vega hedge would need to cut about half of the 4.03 floor to beat 2.12.', evidence: 'Arithmetic from two figures; not run.' },
-  { name: 'No CDS market for the names', hits: [1, 2, 5], direction: 'Index or proxy CDS (Table 2: 100/80/50 %) keep BA-CVA above its floor; hedged BA-CVA rises, gap narrows.', evidence: 'Argument; not tested.' },
-  { name: 'Cleared-hedge assumption', hits: [2, 5], direction: 'Bilateral CDS sit in the CVA charge; BA-CVA rises more (129 vs 23 EUR m notional), gap narrows.', evidence: 'Argument; not tested.' },
-  { name: 'Title IV reading', hits: [3], direction: 'Another reading removes the cost of hedging an excluded name: the first half of P3 becomes neutrality.', evidence: 'A reading; the rational-cell result does not depend on it.' },
-  { name: 'Stylised book, Pension fund E', hits: [3, 4], direction: 'Pension fund E is 40.65 % of Σ SCVA; exempting it puts the book beyond the tested ladder (59.35 %).', evidence: 'Conditional; P4 should not be carried beyond this book.' },
-  { name: 'Wrong-way risk', hits: [0, 5], direction: 'Probably raises SA-CVA (not BA-CVA under SA-CCR), favouring BA-CVA unhedged.', evidence: 'Argument; not a result.' },
+  { name: 'Uncalibrated σ', hits: [0, 2, 3], direction: 'Lower σ shrinks vega and favours SA-CVA unhedged (break-even ≈ 66 bp). Hedged ranking survives ±50 % (2.49 vs 2.12 at half σ). Would also make the SA-CVA opt-in less costly.', evidence: 'Rankings tested (Appendix F); the P3 opt-in effect is not run.' },
+  { name: 'No vega hedges', hits: [2, 4, 5], direction: 'Swaptions are eligible for SA-CVA only (Art. 386(2)(b) vs 386(3)). A vega hedge would need to cut about half of the 4.03 floor to beat 2.12.', evidence: 'Argued: arithmetic from two figures; not run.' },
+  { name: 'No CDS market for the names', hits: [1, 2, 5], direction: 'Index or proxy CDS (Table 2: 100/80/50 %) keep BA-CVA above its floor; hedged BA-CVA rises, gap narrows.', evidence: 'Not tested.' },
+  { name: 'Cleared hedges', hits: [2, 5], direction: 'Bilateral CDS sit in the CVA charge; hedged capital rises under both, BA-CVA more (129 vs 23 EUR m notional); gap narrows.', evidence: 'Not tested.' },
+  { name: 'Market-risk reading', hits: [3], direction: 'Another reading removes the cost of hedging an exempt counterparty: the first half of P3 becomes neutral.', evidence: 'A reading, argued; the selective-case result does not depend on it.' },
+  { name: 'Stylised book', hits: [3, 4], direction: 'Another book could move the crossing. Pension fund E is 40.65 % of Σ SCVA; exempting it puts the book beyond the tested ladder (59.35 %).', evidence: 'Exempt share tested up to the top of experiment C; P4 should not be carried beyond this book.' },
+  { name: 'Wrong-way risk', hits: [0, 5], direction: 'Probably raises SA-CVA (not BA-CVA under SA-CCR), favouring BA-CVA unhedged.', evidence: 'Argued; not a result.' },
 ];
 
 export default function Results() {
@@ -61,26 +61,25 @@ export default function Results() {
       <Section title="1. The answer to the research question">
         <InPlainWords>
           <p>
-            <strong>Part one, the choice of approach.</strong> The Art. 382(4) exclusions leave the ranking unchanged, except at the highest excluded shares.
-            BA-CVA stays cheaper than SA-CVA, hedged and unhedged, at the assumed σ. The exclusions do narrow SA-CVA's disadvantage, from{' '}
-            {headline.baselGapFullMatched} to {headline.euRatGapFullMatched} EUR m at a full matched hedge, because vega-heavy names leave SA-CVA while BA-CVA loses only
-            their stand-alone charges. Unhedged, the ranking turns on σ, which the thesis does not settle.
+            <strong>Part one, the choice of approach.</strong> The Art. 382(4) exemptions narrow SA-CVA's disadvantage but do not reverse it, except at the top
+            exempt share in the blanket case. BA-CVA stays cheaper than SA-CVA, hedged and unhedged, at the assumed σ. In the selective case the gap falls from{' '}
+            {headline.baselGapFullMatched} to {headline.euRatGapFullMatched} EUR m at a full matched hedge, because exempt counterparties take their vega with them while
+            BA-CVA, at its floor, loses only a quarter of their charge. Unhedged, the ranking turns on σ, which the thesis does not settle.
           </p>
           <p>
-            <strong>Part two, the incentive to hedge.</strong> The exclusions create a hedging cliff on the names they cover. A CDS on an excluded name earns no
-            relief and, on the thesis's reading, attracts the Title IV charge, while leaving it unhedged costs nothing. The opt-in removes the cliff only in favour of
+            <strong>Part two, the incentive to hedge.</strong> The exemptions create a hedging cliff on the counterparties they cover. A CDS on an exempt
+            counterparty earns no relief and, on the thesis's reading, carries a market-risk charge, while leaving it unhedged costs nothing. The opt-in removes the cliff only in favour of
             BA-CVA ({headline.euBAnoOptInFull} → {headline.euBAoptInFull}), and raises SA-CVA. Under SA-CVA the incentive is weak in any case: a matched-tenor CDS leaves the
             rate delta and vega in place, so the permission and fixed cost of Art. 383(1) buy no capital advantage for this book.
           </p>
           <p style={{ marginBottom: 0 }}>
-            <strong>Against the aim of the Basel review</strong>, to reduce the incentive “to leave some of their risks unhedged” (BCBS 2015, p. 2), the exclusions
-            work in the opposite direction on the names they cover.
+            <strong>Against the aim of the Basel review</strong>, to reduce the incentive “to leave some of their risks unhedged” (BCBS 2015, p. 2), the exemptions
+            work in the opposite direction on the counterparties they cover.
           </p>
         </InPlainWords>
-        <Note title="What the earlier version of this page said">
-          It said that the EU exemptions “reinforce BA-CVA”, and that a bank that hedges and opts in ends at the BA-CVA floor. The 20 Nov draft corrects both. The
-          exclusions narrow SA-CVA's disadvantage. The cheapest EU cell is the rational one, with excluded names left unhedged and no opt-in, at{' '}
-          {headline.euRatBAfullMatched} EUR m under BA-CVA, below the opt-in's {headline.euBAoptInFull}.
+        <Note title="The cheapest EU case">
+          The selective case, with exempt counterparties left unhedged and no opt-in, is the cheapest EU case, at {headline.euRatBAfullMatched} EUR m under BA-CVA
+          (full matched hedge), below the opted-in case's {headline.euBAoptInFull}. Table 6.3 of the thesis sets the four predictions against these results.
         </Note>
       </Section>
 
@@ -91,7 +90,7 @@ export default function Results() {
           in Basel scope, in 24 cells.
         </p>
         <div className="sector-picker">
-          <Toggle value={mixScope} onChange={setMixScope} options={[{ value: 'basel', label: 'Basel' }, { value: 'eu', label: 'EU, no opt-in' }, { value: 'eu-opt', label: 'EU, opt-in' }]} />
+          <Toggle value={mixScope} onChange={setMixScope} options={[{ value: 'basel', label: 'Basel scope' }, { value: 'eu', label: 'EU, selective' }, { value: 'eu-opt', label: 'EU, opted in' }]} />
           <Toggle value={mixTenor} onChange={setMixTenor} options={[{ value: 'five_year', label: '5-year CDS' }, { value: 'matched', label: 'Matched tenor' }]} />
         </div>
         <div className="table-wrap">
@@ -110,7 +109,8 @@ export default function Results() {
         <p>
           In every cell the cheapest split is <strong>all BA-CVA</strong>, and the gain from mixing is 0.0 %. SA-CVA vega is spread across names
           roughly in proportion to their CVA, so no counterparty has an SA-CVA charge small enough, relative to its BA-CVA charge, to be worth
-          moving. Prediction <strong>P4</strong>'s condition is not met. A fixed cost F of running SA-CVA would only widen the gap.
+          moving. Energy H shows the pattern: {headline.energyHCVASharePct} % of the book's CVA and {headline.energyHVegaSharePct} % of its vega. Prediction{' '}
+          <strong>P4</strong>'s condition is not met. A fixed cost F of running SA-CVA would only widen the gap. Appendix G of the thesis gives the full table.
         </p>
       </Section>
 
@@ -118,7 +118,7 @@ export default function Results() {
         <Toggle label="Vary one factor (EU scope, opt-in, matched-tenor CDS, 10 000 paths)" value={variation} onChange={setVariation} options={variations.map(({ value, label }) => ({ value, label }))} />
         <Chart data={robChart as never} y="Total capital (EUR m)" height={340} layout={{ barmode: 'group' }} />
         <Note>
-          These runs use EU scope with the opt-in, the matched-tenor hedge and 10 000 paths, so they are not the baseline of Table 6.1: unhedged SA-CVA is{' '}
+          These runs use EU scope with the opt-in, the matched-tenor hedge and 10 000 paths, so they are not the baseline of Table 6.2: unhedged SA-CVA is{' '}
           {headline.robBaseSAzero} here against {headline.euSA} there. BA-CVA moves by {num(0, 2)} % across every exposure-model factor, because under SA-CCR, as assumed
           here, the exposure value does not come from the simulation. SA-CVA moves by{' '}
           {headline.robSigmaLowPct} % and +{headline.robSigmaHighPct} % when σ is halved or raised by half. Monte Carlo noise is small by comparison: {headline.mcStdPct} % at
@@ -155,8 +155,8 @@ export default function Results() {
 
       <Section title="5. Seven limitations, and what each could move">
         <p>
-          Chapter 8 states each limitation with the conclusion it could change, the direction, and whether the results support that direction or it is only an argument.
-          In the map (Figure 8.1 of the thesis) a dot means the limitation <em>could</em> move the conclusion, not that it does.
+          Chapter 8 states each limitation with the conclusion it could change, the likely direction, and whether it was tested or only argued. Table 8.1 of the
+          thesis lists them; in the map below a dot means the limitation <em>could</em> move the conclusion, not that it does.
         </p>
         <div className="table-wrap">
           <table className="data limit-map">
@@ -189,16 +189,18 @@ export default function Results() {
         </p>
       </Section>
 
-      <Section title="6. Policy: do the provisions do what their design implies?">
+      <Section title="6. Policy: do the provisions do what they are for?">
         <p>
-          The draft cannot judge the exclusions against their stated intent, because it has not yet sourced it (the recitals of Regulation (EU) 2024/1623). Chapter 8
-          therefore judges internal consistency only:
+          The regulation states a purpose for the exemptions but none for the opt-in. Recitals 63 and 64 of Regulation (EU) 2024/1623 (Box 8.1 of the thesis) say the
+          exemptions keep derivatives affordable for clients that cannot exchange collateral, so that those clients keep hedging their own risks. Chapter 8 judges the
+          exemptions against that purpose and the opt-in by internal consistency:
         </p>
         <ul>
-          <li><strong>The exclusions lower unhedged capital, as designed.</strong></li>
+          <li><strong>The exemptions lower the unhedged requirement on exempt counterparties, as intended.</strong> The thesis does not model the price a bank charges its client, so the step to a lower client cost is argued, not tested.</li>
+          <li><strong>The purpose concerns the client's hedging, not the bank's.</strong> For the bank the exemption removes the capital reason to hedge these clients' CVA risk: the hedging cliff of P3.</li>
           <li><strong>The opt-in is consistent for BA-CVA users, not for SA-CVA users.</strong> For an SA-CVA bank it raises the requirement, because the vega a CDS cannot hedge comes in. That is a feature of the design, not of the calibration, although its size rests on σ.</li>
           <li><strong>The SA-CVA cost need not be borne.</strong> The bank could opt the name in under BA-CVA (Art. 382(4a) with 382a(3)(a)). Not computed, and supervisory acceptance is open.</li>
-          <li><strong>The supervisor's view is partial.</strong> The Art. 382(4b) report covers the excluded transactions alone, says nothing about their hedges, and is not the whole-book effect of the exclusions (<Link to="/exemptions">Module 5</Link>, Section 7).</li>
+          <li><strong>The supervisor's view is partial.</strong> The Art. 382(4b) report covers the exempt transactions alone, says nothing about their hedges, and is not the whole-book effect of the exemptions (Figure 8.1 of the thesis; <Link to="/exemptions">Module 5</Link>, Section 7).</li>
         </ul>
         <Note title="Further research the thesis names">
           (1) Calibrate σ, and the mean reversion with it, to swaption prices, bumping implied volatilities; the euro mean reversion was negative in spring 2020. (2) Admit
@@ -220,7 +222,7 @@ export default function Results() {
 
       <Takeaways
         items={[
-          'BA-CVA is the cheaper approach for this book with and without hedges at the assumed σ. The exclusions narrow SA-CVA’s disadvantage by 45 % (full matched hedge) without reversing it.',
+          'BA-CVA is the cheaper approach for this book with and without hedges at the assumed σ. In the selective case the exemptions narrow SA-CVA’s disadvantage by 45 % (full matched hedge) without reversing it.',
           'Mixing the approaches gains nothing: the best split is all BA-CVA in all 24 cells.',
           'Unhedged, the ranking depends on σ (break-even ≈ 66 bp). Hedged, it does not.',
           'Recognising interest rate hedges under SA-CVA, or a calibrated lower σ, are the two things most likely to change the answer.',
@@ -233,7 +235,7 @@ export default function Results() {
             q: 'Why does BA-CVA not move at all in the robustness runs on σ, a and the curve?',
             options: ['It uses a fixed CVA', 'Its exposure comes from SA-CCR, not from the simulation', 'It is floored', 'It only uses credit spreads'],
             answer: 1,
-            why: 'The thesis assumes an SA-CCR institution, and SA-CCR has no exposure model inside. Art. 384(2) also admits the other methods of Title II Ch. 6, so this is “as assumed here”.',
+            why: 'The thesis assumes an SA-CCR institution, and SA-CCR has no exposure model inside. Art. 384(2) takes the exposure value from Title II, Chapter 6, Sections 3 to 6, which include the IMM, so this is “as assumed here”.',
           },
           {
             q: 'Which extension would most likely help SA-CVA?',

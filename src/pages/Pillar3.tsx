@@ -43,7 +43,7 @@ export default function Pillar3() {
           </p>
         </InPlainWords>
         <Note title="Conventions">
-          Amounts are the <Term name="RWEA">risk-weighted exposure amount</Term> for CVA risk, 12.5 times the own funds requirement (Art. 92(4)(e) with 92(6)(b)). DKK, SEK and NOK are
+          Amounts are the <Term name="RWEA">risk-weighted exposure amount</Term> for CVA risk, 12.5 times the own funds requirement. DKK, SEK and NOK are
           converted at the ECB reference rates for 31 Dec 2025 (1 EUR = {fxRates.DKK} DKK = {fxRates.SEK} SEK = {fxRates.NOK} NOK). The 2024 comparatives are
           not used, because they predate CRR3. Every row was checked against the bank's own document on 20 Nov 2026.
         </Note>

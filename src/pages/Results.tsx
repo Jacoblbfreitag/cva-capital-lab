@@ -189,15 +189,13 @@ export default function Results() {
         </p>
       </Section>
 
-      <Section title="6. Policy: do the provisions do what they are for?">
+      <Section title="6. Policy: do the provisions do what their design implies?">
         <p>
-          The regulation states a purpose for the exemptions but none for the opt-in. Recitals 63 and 64 of Regulation (EU) 2024/1623 (Box 8.1 of the thesis) say the
-          exemptions keep derivatives affordable for clients that cannot exchange collateral, so that those clients keep hedging their own risks. Chapter 8 judges the
-          exemptions against that purpose and the opt-in by internal consistency:
+          The draft cannot judge the exemptions against their stated intent, because it has not yet sourced it (a todo for the recitals of Regulation (EU)
+          2024/1623). Chapter 8 therefore judges internal consistency only:
         </p>
         <ul>
-          <li><strong>The exemptions lower the unhedged requirement on exempt counterparties, as intended.</strong> The thesis does not model the price a bank charges its client, so the step to a lower client cost is argued, not tested.</li>
-          <li><strong>The purpose concerns the client's hedging, not the bank's.</strong> For the bank the exemption removes the capital reason to hedge these clients' CVA risk: the hedging cliff of P3.</li>
+          <li><strong>The exemptions lower unhedged capital, as designed.</strong></li>
           <li><strong>The opt-in is consistent for BA-CVA users, not for SA-CVA users.</strong> For an SA-CVA bank it raises the requirement, because the vega a CDS cannot hedge comes in. That is a feature of the design, not of the calibration, although its size rests on σ.</li>
           <li><strong>The SA-CVA cost need not be borne.</strong> The bank could opt the name in under BA-CVA (Art. 382(4a) with 382a(3)(a)). Not computed, and supervisory acceptance is open.</li>
           <li><strong>The supervisor's view is partial.</strong> The Art. 382(4b) report covers the exempt transactions alone, says nothing about their hedges, and is not the whole-book effect of the exemptions (Figure 8.1 of the thesis; <Link to="/exemptions">Module 5</Link>, Section 7).</li>

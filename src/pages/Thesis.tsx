@@ -137,7 +137,7 @@ export default function Thesis() {
           </div>
         </div>
         <p className="muted">
-          This follows Chapter 9 and Box 6.1 of the draft of 15 Dec 2026. <Link to="/exemptions">Module 5</Link> derives the narrowing, and{' '}
+          This follows Chapter 9 and Box 6.1 of the draft of 15 Dec 2026 (branch results/v0.8-vega-mixed-approach, commit 0c397a4). <Link to="/exemptions">Module 5</Link> derives the narrowing, and{' '}
           <Link to="/defence">Module 9</Link> lists what changed since the 20 Nov draft and every choice behind the answer.
         </p>
       </Section>

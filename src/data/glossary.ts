@@ -25,7 +25,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     term: 'Basel scope',
-    definition: 'In the thesis: the CRR3 formulas applied to the whole book with the Art. 382(4) exemptions switched off. It isolates the effect of the exemptions; it is not the Basel standard (MAR50). The other EU departure, credit quality steps instead of Basel’s investment-grade and high-yield split, is not isolated; the 0.65 discount scalar and the SA-CVA multiplier of one are the same in both texts.',
+    definition: 'In the thesis: the CRR3 formulas applied to the whole book with the Art. 382(4) exemptions switched off. It isolates the effect of the exemptions; it is not the Basel standard (MAR50). Two other EU departures, credit quality steps and the SA-CVA multiplier, are not isolated; Ch. 3 still carries open MAR50 checks on both.',
     module: 'thesis',
     related: ['EU scope'],
   },
@@ -271,7 +271,7 @@ export const glossary: GlossaryEntry[] = [
   {
     term: 'Opt-in',
     aka: ['Art. 382(4a)'],
-    definition: 'CRR3 lets a bank include exempt transactions in the CVA charge, so their eligible hedges are recognised. The thesis reads it as per counterparty and for hedged names only, the reading most favourable to the institution. Against the blanket case it returns both approaches to the Basel level: BA-CVA down, SA-CVA up. The regulation states no purpose for it.',
+    definition: 'CRR3 lets a bank include exempt transactions in the CVA charge, so their eligible hedges are recognised. The thesis reads it as per counterparty and for hedged names only, the reading most favourable to the institution. Against the blanket case it returns both approaches to the Basel level: BA-CVA down, SA-CVA up.',
     module: 'exemptions',
     related: ['Market-risk charge', 'Art. 382(4) exemptions', 'Blanket case', 'Opted-in case'],
   },
@@ -344,20 +344,20 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     term: 'Art. 382(4b) report',
-    definition: 'Institutions report to their competent authority what the exempt transactions would require, under the approach they would have used. It covers the exempt transactions alone, says nothing about their hedges and is not publicly disclosed. Recital 64 of Regulation (EU) 2024/1623 gives its purpose: to help supervisors monitor that risk.',
+    definition: 'Institutions report to their competent authority what the exempt transactions would require, under the approach they would have used. It covers the exempt transactions alone, says nothing about their hedges and is not publicly disclosed.',
     module: 'exemptions',
     related: ['Art. 382(4) exemptions'],
   },
   {
     term: 'Pillar 3',
-    definition: 'The public disclosure banks make on their capital and risks (CRR Art. 434a and 445a for CVA risk), in EBA templates such as EU OV1 (RWEA by risk and approach) and the templates for reduced BA-CVA (EU CVA1), full BA-CVA (EU CVA2) and SA-CVA (EU CVA3). Chapter 7 reads them for 12 banks at 31 Dec 2025.',
+    definition: 'The public disclosure banks make on their capital and risks, in EBA templates such as EU OV1 (RWEA by risk and approach) and the templates for reduced BA-CVA (EU CVA1), full BA-CVA (EU CVA2) and SA-CVA (EU CVA3). Chapter 7 reads them for 12 banks at 31 Dec 2025.',
     module: 'pillar3',
     related: ['RWEA'],
   },
   {
     term: 'RWEA',
     aka: ['Risk-weighted exposure amount'],
-    definition: 'The own funds requirement times 12.5 (Art. 92(4)(e) with 92(6)(b)). EU OV1 reports CVA risk in this form; EU CVA1 and EU CVA2 print own funds requirements.',
+    definition: 'The own funds requirement times 12.5. EU OV1 reports CVA risk in this form; EU CVA1 and EU CVA2 print own funds requirements. The article for the 12.5 (usually cited to Art. 92(4) CRR) is still a source todo in Chapter 7.',
     module: 'pillar3',
     related: ['Pillar 3', 'Own funds requirement'],
   },

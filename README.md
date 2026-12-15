@@ -18,7 +18,7 @@ The research code lives in the thesis repository, `cva-capital-crr3`.
 | 2 | SA-CCR | Supervisory duration, delta, maturity factor, bucket netting, margin; the running example Energy H from EAD to SCVA; the EAD of every netting set in the book |
 | 3 | BA-CVA | Risk weights, SCVA, the reduced and full versions, the β floor, the closed form K_reduced·(β + (1−β)\|1−r\|) |
 | 4 | SA-CVA | Sensitivities, buckets and correlations; credit spread delta, rate delta and vega; the floor a CDS cannot remove |
-| 5 | The EU exemptions and the opt-in | Art. 382(4) points, the selective, blanket and opted-in cases, the narrowing SA − BA gap (2.45 → 1.35), the market-risk reading and the hedging cliff, the opt-in, the Art. 382(4b) report and its purpose (recitals 63–64) |
+| 5 | The EU exemptions and the opt-in | Art. 382(4) points, the selective, blanket and opted-in cases, the narrowing SA − BA gap (2.45 → 1.35), the market-risk reading and the hedging cliff, the opt-in, the Art. 382(4b) report |
 | 6 | The incentive to hedge | Hedge ladder, equal-notional V shape, the ranking at a common notional, tenor sweeps, market-risk charge per euro of relief |
 | 7 | Results, limitations and policy | The answer to the research question, mixing the approaches, σ robustness and break-even, the seven limitations of Ch. 8, policy, reproducibility |
 | 8 | Evidence from Pillar 3 disclosures | The CVA approach and hedging of 12 banks at 31 Dec 2025, what each prediction can learn, the three readings of EU CVA2 |
@@ -27,11 +27,10 @@ The research code lives in the thesis repository, `cva-capital-crr3`.
 Each lesson follows the same pattern: a plain-words explanation, the formula with a symbol table, interactive charts, "Try this" exercises,
 key takeaways, a short quiz and a **Defence corner** of examiner questions. Hover any underlined term for its definition, or browse the searchable glossary.
 
-The app follows the thesis draft of 15 December 2026 (branch `results/v0.8-vega-mixed-approach`, commit `0c397a4` with that day's working-tree
-edits to Chapters 2, 3, 7 and 8). No number moved since the draft of 20 November: the results are still the v0.8 freeze. The December draft
-names four cases (Basel scope; EU scope selective, blanket and opted in), writes Chapters 1 and 9 around a research question with four
-sub-questions, restructures every chapter with the rules in boxes and Energy H / Industrial F as running examples, checks the EU–Basel comparison
-against MAR50, sources the purpose of the exemptions in recitals 63–64 of Regulation (EU) 2024/1623, and reorders the appendices (A–J).
+The app follows the thesis draft of 15 December 2026 on branch `results/v0.8-vega-mixed-approach` (commit `0c397a4`). No number moved
+since the draft of 20 November: the results are still the v0.8 freeze. The December draft names four cases (Basel scope; EU scope selective,
+blanket and opted in), writes Chapters 1 and 9 around a research question with four sub-questions, restructures every chapter with the rules
+in boxes and Energy H / Industrial F as running examples, checks the scope of the exemptions against MAR50.5, and reorders the appendices (A–J).
 Module 9 lists every change and the points still open.
 
 ## Live vs frozen numbers

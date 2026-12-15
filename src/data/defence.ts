@@ -1,6 +1,6 @@
 /**
- * Defence preparation. Everything here restates the thesis draft of 15 Dec 2026 (cva-capital-crr3, commit 0c397a4 with
- * that day's working-tree edits to Ch. 2, 3, 7 and 8), its experiment_spec.md and LAB_NOTEBOOK.md; no new claims. Numbers are numbers.tex macros.
+ * Defence preparation. Everything here restates the thesis draft of 15 Dec 2026 on branch results/v0.8-vega-mixed-approach
+ * (cva-capital-crr3, commit 0c397a4), its experiment_spec.md and LAB_NOTEBOOK.md; no new claims. Numbers are numbers.tex macros.
  *
  *   DefenceQuestion.topic: a lesson id from src/lessons.ts ("Defence corner" on that page) or 'general'
  *   level: 'core'  = expect it from any examiner
@@ -117,7 +117,7 @@ export const defenceQuestions: DefenceQuestion[] = [
     topic: 'ba-cva',
     level: 'hard',
     q: 'Is the 0.65 discount scalar an EU departure from Basel? Does it apply to the reduced version?',
-    a: 'No: MAR50.14 and MAR50.20 set the same 0.65, and Ch. 3 §3.8 says so. Art. 384(3) places DS_CVA inside BACVA_csr-unhedged, so the full version without hedges equals the reduced version, which is the same result the Basel formula gives. The EBA was asked in 2023 (Q&A 2023_6899) and rejected the question because CRR3 was then being drafted, so the reading rests on the text alone. The Pillar 3 reconciliation of EU CVA2 finds banks printing the rows three different ways (readings A, B, C); B is the literal text.',
+    a: 'The thesis does not list it as one: §3.8 names the exemptions, credit quality steps and the multiplier. Art. 384(3) places DS_CVA inside BACVA_csr-unhedged, so the full version without hedges equals the reduced version, which is the same result the Basel formula gives. The EBA was asked in 2023 (Q&A 2023_6899) and rejected the question because CRR3 was then being drafted, so the reading rests on the text alone. The Pillar 3 reconciliation of EU CVA2 finds banks printing the rows three different ways (readings A, B, C); B is the literal text.',
     where: 'Ch. 3 §3.8; Appendix C.3; Appendix I (Box I.1)',
   },
   {
@@ -222,7 +222,7 @@ export const defenceQuestions: DefenceQuestion[] = [
     topic: 'exemptions',
     level: 'hard',
     q: 'What does the Art. 382(4b) report show a supervisor, and is it your Basel-scope figure?',
-    a: 'It shows the requirement on the exempt transactions alone, under the approach the bank would have used. It is not the whole-book Basel-scope figure, and not the difference between whole-book requirements with and without the exemptions, because both approaches aggregate through square roots. It says nothing about hedges of those counterparties or their market-risk charge, so the hedging cliff stays invisible. Recital 64 of Regulation (EU) 2024/1623 gives its purpose: to help supervisors monitor the CVA risk of the exempt transactions.',
+    a: 'It shows the requirement on the exempt transactions alone, under the approach the bank would have used. It is not the whole-book Basel-scope figure, and not the difference between whole-book requirements with and without the exemptions, because both approaches aggregate through square roots. It says nothing about hedges of those counterparties or their market-risk charge, so the hedging cliff stays invisible.',
     weak: 'The thesis does not compute the reported figure. Ch. 5 §5.1 says so; the earlier sentence equating it with the Basel-scope figure is gone.',
     where: 'Ch. 8 §8.3, Figure 8.1, Box 8.1; Ch. 5 §5.1',
   },
@@ -284,16 +284,16 @@ export const defenceQuestions: DefenceQuestion[] = [
     topic: 'results',
     level: 'hard',
     q: '“Basel scope” is CRR3 with the exemptions switched off. That is not Basel.',
-    a: 'Right, and the thesis defines it that way: Basel scope is the CRR3 text with the exemptions switched off, so it isolates their effect and is not MAR50. §3.8 names the one other departure that matters, credit quality steps instead of Basel’s investment-grade and high-yield split, which the results do not isolate. The 0.65 discount scalar and the SA-CVA multiplier of one are the same in both texts.',
-    weak: 'The MAR50 comparison was checked against the Basel text (MAR50.16, 50.41, 50.65 in refs/basel/), but Basel is comparison only, never a source of parameters.',
+    a: 'Right, and §8.1 says so: Basel scope is the CRR3 text with the exemptions switched off, so it isolates their effect and is not MAR50. Two other EU departures, credit quality steps in place of Basel’s rating split and the multiplier, are not isolated; Ch. 3 still carries open checks against MAR50 on both.',
+    weak: 'The two MAR50 checks are open todos in §3.8 and must not be answered from memory. If pressed, say they are checks against the text still to be made.',
     where: 'Ch. 1 §1.3; Ch. 3 §3.8; Ch. 8 §8.1',
   },
   {
     topic: 'results',
     level: 'hard',
     q: 'Do the exemptions work as intended?',
-    a: 'The thesis judges the exemptions against their stated purpose, from recitals 63 and 64 of Regulation (EU) 2024/1623 (Box 8.1): to keep derivatives affordable for clients that cannot exchange collateral, so that they keep hedging their own risks. Against that purpose they work: they lower the unhedged requirement on exempt counterparties, although the step from lower capital to a lower client price is argued, not tested. The purpose concerns the client’s hedging, not the bank’s: for the bank the exemption removes the capital reason to hedge. The opt-in has no stated purpose, so it is judged by internal consistency: consistent for BA-CVA users, not for SA-CVA users. And against the Basel review’s aim of reducing the incentive “to leave some of their risks unhedged” (BCBS 2015, p. 2), the exemptions work the other way on the counterparties they cover.',
-    where: 'Ch. 8 §8.3, Box 8.1; Ch. 9',
+    a: 'The thesis does not judge them against intent, because the stated rationale is not yet sourced (a todo in §8.3: the recitals of Regulation (EU) 2024/1623). It judges internal consistency only. The exemptions lower unhedged capital, as designed. The opt-in is consistent for BA-CVA users, not for SA-CVA users, whose requirement rises because the vega of the counterparties brought in cannot be hedged with a CDS. And against the Basel review’s aim of reducing the incentive “to leave some of their risks unhedged” (BCBS 2015, p. 2), the exemptions work the other way on the counterparties they cover.',
+    where: 'Ch. 8 §8.1, §8.3; Ch. 9',
   },
   {
     topic: 'results',
@@ -405,11 +405,11 @@ export const choices: Choice[] = [
 /** Known open points in the 15 Dec draft that an examiner could find. */
 export const openItems: { item: string; say: string; where: string }[] = [
   { item: 'The research question and its four sub-questions (Box 1.1) are still to be confirmed with the supervisor.', say: 'The wording is the author’s of 9 Dec 2026; each sub-question maps to P1–P4 and the Pillar 3 evidence.', where: 'Ch. 1 §1.2' },
-  { item: 'Textbook citations brigo2013 and green2015 are verified for existence only (a todo in Ch. 2). Gregory (2020) needs no page numbers.', say: 'Add page numbers or drop them before submission.', where: 'Ch. 2' },
+  { item: 'Textbook citations brigo2013 and green2015 are verified for existence only, and the citations of Gregory (2020) lack page numbers (a todo in Ch. 2).', say: 'Add page numbers or drop them before submission.', where: 'Ch. 2' },
+  { item: 'Two MAR50 checks in §3.8: the IG/HY split in the risk weight tables, and the Basel SA-CVA multiplier (the draft writes 1.25).', say: 'Not isolated in the results; “Basel scope” is CRR3 without the exemptions. Do not answer the Basel values from memory.', where: 'Ch. 3 §3.8' },
+  { item: 'The stated rationale of the exemptions and the opt-in (the recitals of Regulation (EU) 2024/1623) is not sourced.', say: 'Hence §8.3 judges internal consistency only.', where: 'Ch. 8 §8.3' },
   { item: 'Four symbols mean different things in different chapters: S, C, h and B_c (a todo in the list of symbols).', say: 'Notation only; no number depends on it.', where: 'Appendix A' },
-  { item: 'The EBA implementing technical standards that set the templates EU OV1 and EU CVA1–CVA3 are not in refs/crr3/, so Box 7.1 names them without number or date.', say: 'Art. 434a gives the EBA the mandate and Art. 445a the content; both are in refs/crr3/. The RWEA factor 12.5 is Art. 92(4)(e) with 92(6)(b).', where: 'Ch. 7 Box 7.1' },
-  { item: 'Art. 445a(3)(a) asks a BA-CVA bank to disclose BACVA_total and BACVA_csr-hedged separately. Whether that bears on the three readings of the printed EU CVA2 rows is not yet checked.', say: 'The reconciliation stands on the printed rows; the article check is open.', where: 'Appendix I (Box I.1)' },
-  { item: 'Ch. 1 does not state the date from which the CVA provisions apply.', say: '1 January 2025 (Art. 2 of Regulation (EU) 2024/1623, now in refs/crr3/).', where: 'Ch. 1' },
+  { item: 'Two source todos in Box 7.1: the legal basis of the Pillar 3 disclosure and its templates, and the article that sets RWEA = 12.5 × the own funds requirement (usually Art. 92(4) CRR).', say: 'Both need the article pasted into refs/crr3/ first; the 12.5 is the only new number in Ch. 7.', where: 'Ch. 7 Box 7.1' },
   { item: 'Ch. 3 and Ch. 4 are over their page budgets (by about 2.3 and 1.3 normalsider).', say: 'Accepted by the author while about 40 of 60 normalsider are written; appendices do not count.', where: 'Ch. 3, Ch. 4' },
 ];
 

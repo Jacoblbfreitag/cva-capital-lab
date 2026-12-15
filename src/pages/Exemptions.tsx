@@ -55,9 +55,8 @@ export default function Exemptions() {
         <InPlainWords>
           CRR3 takes the transactions with several kinds of counterparty out of the CVA charge. These exemptions are EU-specific: the Basel standard (MAR50.5)
           exempts no class of counterparty and has no opt-in. No capital is held against exempt transactions. The bank must still compute what they would require
-          and <em>report</em> it to its supervisor (Art. 382(4b)), but it does not disclose that figure. The regulation states their purpose in recitals 63 and 64
-          of Regulation (EU) 2024/1623: to keep derivatives affordable for clients that cannot exchange collateral, so that those clients keep hedging their own
-          risks. Chapter 8 judges the exemptions against that purpose, and the opt-in, which has no stated purpose, by internal consistency.
+          and <em>report</em> it to its supervisor (Art. 382(4b)), but it does not disclose that figure. The thesis does not rely on a stated purpose of the
+          exemptions: the draft has not yet sourced one (a todo for the recitals of Regulation (EU) 2024/1623), so Chapter 8 judges them by internal consistency only.
         </InPlainWords>
         <div className="table-wrap">
           <table className="data wrap">
@@ -234,8 +233,7 @@ export default function Exemptions() {
           </li>
         </ol>
         <p className="muted">
-          Recital 64 gives the report its purpose: to help supervisors monitor the CVA risk of the exempt transactions. Figure 8.1 of the thesis sets out what the
-          text requires, what it leaves open and what a test of the mechanism would need. The thesis does not compute the reported figure (Ch. 5 §5.1).
+          Figure 8.1 of the thesis sets out what the text requires, what it leaves open and what a test of the mechanism would need. The thesis does not compute the reported figure (Ch. 5 §5.1).
         </p>
       </Section>
 
